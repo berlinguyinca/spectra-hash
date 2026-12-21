@@ -21,18 +21,12 @@
     </dependencies>
     <build>
         <plugins>
-            <!-- builds the actual docker image -->
-            <plugin>
-                <artifactId>maven-antrun-plugin</artifactId>
-                <version>3.1.0</version>
-            </plugin>
 
             <plugin>
                 <!-- This goal allows us to get the EAR from the repository for deployment
                     and install it locally -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
-                <version>3.9.0</version>
                 <executions>
                     <execution>
                         <id>cli</id>

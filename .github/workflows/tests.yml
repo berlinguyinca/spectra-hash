@@ -1,0 +1,43 @@
+name: Tests
+
+on: [push, pull_request, workflow_dispatch]
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: '25'
+          cache: maven
+      - name: Build and run Maven tests
+        run: ./mvnw -B clean verify
+
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '22'
+          cache: npm
+          cache-dependency-path: web/browser-tests/package-lock.json
+      - name: Install browser test dependencies
+        working-directory: web/browser-tests
+        run: |
+          npm ci
+          npx playwright install --with-deps chromium --only-shell
+      - name: Run browser tests
+        env:
+          SPLASH_BASE_URL: http://localhost:10000
+        run: |
+          java -jar docker/target/splash.jar > target/browser-app.log 2>&1 &
+          app_pid=$!
+          trap 'kill "$app_pid" 2>/dev/null || true' EXIT
+          if ! curl --fail --silent --show-error --output /dev/null \
+              --retry 30 --retry-connrefused --retry-delay 1 --max-time 2 "$SPLASH_BASE_URL"; then
+            cat target/browser-app.log
+            exit 1
+          fi
+          npm --prefix web/browser-tests test

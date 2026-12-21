@@ -4,8 +4,8 @@
 'use strict';
 
 // rest endpoint
-var SPLASH_REST = 'http://splash.fiehnlab.ucdavis.edu/splash/it';
-var SPLASH_VALIDATE = 'http://splash.fiehnlab.ucdavis.edu/splash/validate';
+var SPLASH_REST = '/splash/it';
+var SPLASH_VALIDATE = '/splash/validate';
 
 //
 function handleError(xhr, status, errorThrown) {

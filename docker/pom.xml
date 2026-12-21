@@ -16,22 +16,21 @@
         <dependency>
             <groupId>edu.ucdavis.fiehnlab.splash</groupId>
             <artifactId>web</artifactId>
-            <version>1.8.3</version>
         </dependency>
     </dependencies>
     <build>
         <plugins>
 
             <plugin>
-                <!-- This goal allows us to get the EAR from the repository for deployment
-                    and install it locally -->
                 <groupId>org.apache.maven.plugins</groupId>
                 <artifactId>maven-dependency-plugin</artifactId>
                 <executions>
                     <execution>
                         <id>cli</id>
                         <phase>package</phase>
-                        <goals><goal>copy</goal></goals>
+                        <goals>
+                            <goal>copy</goal>
+                        </goals>
                         <configuration>
                             <artifactItems>
                                 <artifactItem>

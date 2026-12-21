@@ -9,7 +9,7 @@
 	<packaging>jar</packaging>
 
     <properties>
-        <assertj.version>3.27.7</assertj.version>
+        <splash.version>${project.parent.version}</splash.version>
         <java.version>25</java.version>
     </properties>
 
@@ -19,11 +19,21 @@
         <version>1.8.3</version>
     </parent>
 
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.rabbitmq</groupId>
+                <artifactId>amqp-client</artifactId>
+                <version>5.27.1</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+
     <dependencies>
         <dependency>
             <groupId>edu.ucdavis.fiehnlab.splash</groupId>
             <artifactId>core</artifactId>
-            <version>1.8.3</version>
         </dependency>
 
         <dependency>
@@ -40,7 +50,6 @@
         <dependency>
             <groupId>com.rabbitmq</groupId>
             <artifactId>amqp-client</artifactId>
-            <version>5.27.1</version>
         </dependency>
     </dependencies>
 

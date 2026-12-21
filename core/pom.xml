@@ -12,11 +12,14 @@
         <relativePath>../pom.xml</relativePath>
     </parent>
 
+    <properties>
+        <commons-codec.version>1.19.0</commons-codec.version>
+    </properties>
+
     <dependencies>
         <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
-            <version>1.19.0</version>
         </dependency>
         <dependency>
             <groupId>org.junit.jupiter</groupId>
@@ -26,7 +29,6 @@
         <dependency>
             <groupId>org.geirove.exmeso</groupId>
             <artifactId>exmeso-kryo</artifactId>
-            <version>0.2</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

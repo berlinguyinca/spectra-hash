@@ -6,6 +6,7 @@
         <groupId>edu.ucdavis.fiehnlab</groupId>
         <artifactId>splash</artifactId>
         <version>1.8.3</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <groupId>edu.ucdavis.fiehnlab.splash</groupId>
@@ -13,7 +14,13 @@
     <packaging>pom</packaging>
     <version>1.8.3</version>
 
-    <modules>
-        <module>evaluation</module>
-    </modules>
+    <!-- evaluation is excluded from the default build because its SNAPSHOT dependencies are unavailable. -->
+    <profiles>
+        <profile>
+            <id>legacy-evaluation</id>
+            <modules>
+                <module>evaluation</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>

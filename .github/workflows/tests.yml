@@ -89,4 +89,6 @@ jobs:
         with:
           dotnet-version: '10.0.x'
       - name: Run C# tests
-        run: dotnet test csharp/SplashTests/SplashTests.CI.csproj --configuration Release -- RunConfiguration.TreatNoTestsAsError=true
+        run: |
+          dotnet build csharp/splash.sln --configuration Release
+          dotnet test csharp/SplashTests/SplashTests.csproj --configuration Release --no-build -- RunConfiguration.TreatNoTestsAsError=true

@@ -68,3 +68,25 @@ jobs:
         run: |
           R CMD build splashR
           R CMD check --no-manual splashR_*.tar.gz
+
+  cpp-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install OpenSSL development headers
+        run: sudo apt-get update && sudo apt-get install -y libssl-dev
+      - name: Build and run C++ tests
+        run: |
+          cmake -S . -B build -DBUILD_TESTING=ON
+          cmake --build build --parallel
+          ctest --test-dir build --output-on-failure --no-tests=error
+
+  csharp-tests:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-dotnet@v5
+        with:
+          dotnet-version: '10.0.x'
+      - name: Run C# tests
+        run: dotnet test csharp/SplashTests/SplashTests.CI.csproj --configuration Release -- RunConfiguration.TreatNoTestsAsError=true

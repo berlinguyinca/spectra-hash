@@ -3,12 +3,12 @@
     <modelVersion>4.0.0</modelVersion>
     <groupId>edu.ucdavis.fiehnlab.splash</groupId>
 	<artifactId>core</artifactId>
-	<version>1.8.3</version>
+	<version>1.8.4</version>
 
     <parent>
         <groupId>edu.ucdavis.fiehnlab</groupId>
         <artifactId>splash</artifactId>
-        <version>1.8.3</version>
+        <version>1.8.4</version>
         <relativePath>../pom.xml</relativePath>
     </parent>
 

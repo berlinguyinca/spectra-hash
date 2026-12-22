@@ -4,7 +4,7 @@
 	<modelVersion>4.0.0</modelVersion>
 	<groupId>edu.ucdavis.fiehnlab.splash</groupId>
 	<artifactId>scala</artifactId>
-	<version>1.8.3</version>
+	<version>1.8.4</version>
 
 	<name>splash-scala</name>
 	<description>Scala wrapper for the Splash java library</description>
@@ -12,7 +12,7 @@
 	<parent>
 		<groupId>edu.ucdavis.fiehnlab</groupId>
 		<artifactId>splash</artifactId>
-		<version>1.8.3</version>
+		<version>1.8.4</version>
 		<relativePath>../pom.xml</relativePath>
 	</parent>
 

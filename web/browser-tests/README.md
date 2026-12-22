@@ -2,7 +2,7 @@ Run the browser tests against a local SPLASH web application. From the repositor
 
 ```sh
 ./mvnw -pl web -am package
-java -jar web/target/web-1.8.3.jar
+java -jar web/target/web-1.8.4.jar
 ```
 
 Then, from `web/browser-tests`:

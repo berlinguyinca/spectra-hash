@@ -50,7 +50,7 @@ Build the JAR (without Docker):
 
     mvn clean package -pl web -am
 
-This produces the runnable Spring Boot JAR at `web/target/web-1.8.4.jar`.
+This produces the runnable Spring Boot JAR at `web/target/web-1.8.5.jar`.
 
 Build everything including the Docker image:
 
@@ -64,7 +64,7 @@ To push the Docker image, pass the flags:
 
 To run the JAR directly (without Docker):
 
-    java -jar web/target/web-1.8.4.jar
+    java -jar web/target/web-1.8.5.jar
 
 
 
@@ -75,8 +75,27 @@ After installing SPLASH into your local Maven repository as described above, add
     <dependency>
         <groupId>edu.ucdavis.fiehnlab.splash</groupId>
         <artifactId>core</artifactId>
-        <version>1.8.4</version>
+        <version>1.8.5</version>
     </dependency>
+
+Alternatively, you can use the `core` module over HTTPS without installing it locally. Add the repository and use the JitPack dependency **instead of** the local dependency above:
+
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.github.meier-rene.spectra-hash</groupId>
+        <artifactId>core</artifactId>
+        <version>1.8.5</version>
+    </dependency>
+</dependencies>
+```
 
 
 ### Usage
@@ -123,13 +142,13 @@ In addition to the reference implementations, we provide a simple validation too
 to run this tool (from the sources) please clone and build the project and afterwards run
 
 ```
-java -jar validation/target/validation-1.8.4.jar
+java -jar validation/target/validation-1.8.5.jar
 ```
 
 For example, to validate a file against thr reference implementation, run the following from the project root:
 
 ```
-java -jar validation/target/validation-1.8.4.jar -c -s 2 -t ms ./base-dataset/spectra/notsplashed/test-set-v1.csv base-dataset/spectra/test-set-with-splash-v1.csv
+java -jar validation/target/validation-1.8.5.jar -c -s 2 -t ms ./base-dataset/spectra/notsplashed/test-set-v1.csv base-dataset/spectra/test-set-with-splash-v1.csv
 ```
 
 The specified flags indicate:
@@ -152,7 +171,7 @@ ion:intensity ion:intensity ...
 The documentation for the REST service is available as a dedicated index page  once you start the REST server using:
 
 ```
-java -jar web/target/web-1.8.4.jar
+java -jar web/target/web-1.8.5.jar
 ```
 
 If you like to use the official REST API, you can find it at: http://splash.fiehnlab.ucdavis.edu

@@ -1,5 +1,5 @@
 cmake_minimum_required(VERSION 3.16)
-project(SPLASH VERSION 1.8.4 LANGUAGES CXX)
+project(SPLASH VERSION 1.8.5 LANGUAGES CXX)
 
 #where are our source files
 set(SOURCE_FILES

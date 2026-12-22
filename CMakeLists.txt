@@ -20,6 +20,11 @@ add_library(SPLASH ${SOURCE_FILES})
 target_link_libraries(SPLASH ${OPENCL_LIBRARIES} ${OPENSSL_CRYPTO_LIBRARY} ${OPENSSL_SSL_LIBRARY})
 target_compile_features(SPLASH PRIVATE cxx_range_for)
 
+add_executable(splash_cli cpp/src/splashIt.cpp)
+set_target_properties(splash_cli PROPERTIES OUTPUT_NAME splash)
+target_compile_features(splash_cli PRIVATE cxx_std_11)
+target_link_libraries(splash_cli PRIVATE SPLASH)
+
 include(CTest)
 if(BUILD_TESTING)
     add_executable(splash_tests cpp/tests/test_splash.cpp)

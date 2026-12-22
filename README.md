@@ -52,15 +52,13 @@ Build the JAR (without Docker):
 
 This produces the runnable Spring Boot JAR at `web/target/web-1.8.5.jar`.
 
-Build everything including the Docker image:
+Build and run the Docker image:
 
-    mvn clean package
+    ./mvnw clean package -pl docker -am
+    docker build -t splash:1.8.5 docker
+    docker run --rm -p 127.0.0.1:8080:80 splash:1.8.5
 
-This builds all modules and triggers the docker/build.sh script, which creates a Docker image with nginx in front of the Spring Boot app.
-
-To push the Docker image, pass the flags:
-
-    mvn clean package -Ddocker.push=yes -Ddocker.tag=your-tag
+Open <http://localhost:8080/>.
 
 To run the JAR directly (without Docker):
 

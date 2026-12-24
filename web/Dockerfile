@@ -7,6 +7,8 @@ COPY . .
 RUN mvn -B -ntp -pl web -am package -DskipTests -Dmaven.javadoc.skip=true && cp web/target/web-*[0-9].jar /splash.jar
 
 FROM eclipse-temurin:25-jre
+# curl is for the health check; the base image does not have it.
+RUN apt-get update && apt-get install -y --no-install-recommends curl && rm -rf /var/lib/apt/lists/*
 RUN useradd --system --no-create-home --uid 10001 splash
 COPY --from=build /splash.jar /opt/splash.jar
 USER splash

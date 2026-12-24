@@ -1,0 +1,4 @@
+.git
+.ci-work
+**/target
+**/node_modules

@@ -9,7 +9,7 @@ Load jQuery before `splash.js`. Requests go to the origin that serves the page.
 **Changed in 1.8.5:** earlier versions always called `http://splash.fiehnlab.ucdavis.edu`. To call a SPLASH server on another origin, set `SPLASH_BASE_URL` before loading the script:
 
 ```html
-<script>var SPLASH_BASE_URL = 'http://splash.fiehnlab.ucdavis.edu';</script>
+<script>var SPLASH_BASE_URL = 'https://splash.fiehnlab.ucdavis.edu';</script>
 <script src="splash.js"></script>
 ```
 

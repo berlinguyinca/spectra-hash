@@ -80,6 +80,9 @@ csharp)
     export DOTNET_ROOT="$work/env/lib/dotnet" DOTNET_CLI_HOME="$work/dotnet" NUGET_PACKAGES="$work/nuget" \
         DOTNET_CLI_TELEMETRY_OPTOUT=1
     export PATH="$DOTNET_ROOT:$PATH" # the package only adds this on shell activation
+    # .NET keeps named mutexes here; the agent inherits a host path that the container does not have.
+    export XDG_RUNTIME_DIR="$work/run"
+    mkdir -m 700 "$XDG_RUNTIME_DIR"
     dotnet build csharp/splash.sln --configuration Release
     dotnet test csharp/SplashTests/SplashTests.csproj --configuration Release --no-build -- \
         RunConfiguration.TreatNoTestsAsError=true

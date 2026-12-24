@@ -61,6 +61,10 @@ Build and run the Docker image:
 
 Open <http://localhost:8080/>.
 
+Behind an existing reverse proxy, use the smaller image that runs only the application, on port 10000 and without root:
+
+    docker build -f web/Dockerfile -t splash-web .
+
 `mvn package` no longer builds or pushes the image, and `-Ddocker.push` and `-Ddocker.tag` have no effect. To build, tag and push it to the lab registry:
 
     cd docker && ./build.sh push your-tag

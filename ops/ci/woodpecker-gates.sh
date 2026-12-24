@@ -79,6 +79,7 @@ csharp)
     toolchain dotnet-sdk=10.0.405
     export DOTNET_ROOT="$work/env/lib/dotnet" DOTNET_CLI_HOME="$work/dotnet" NUGET_PACKAGES="$work/nuget" \
         DOTNET_CLI_TELEMETRY_OPTOUT=1
+    export PATH="$DOTNET_ROOT:$PATH" # the package only adds this on shell activation
     dotnet build csharp/splash.sln --configuration Release
     dotnet test csharp/SplashTests/SplashTests.csproj --configuration Release --no-build -- \
         RunConfiguration.TreatNoTestsAsError=true

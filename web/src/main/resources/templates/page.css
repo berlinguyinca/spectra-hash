@@ -95,6 +95,7 @@ textarea[aria-invalid="true"] { border-color: var(--gold); }
 .copy:hover { background: var(--ink); color: var(--paper); }
 .hero .copy:hover { background: var(--on-navy); color: var(--navy); }
 [hidden] { display: none; }
+.answer .copy[hidden] { display: inline-block; visibility: hidden; } /* keeps its place while a SPLASH is computed */
 
 /* Everything below the tool */
 section { padding-block: clamp(3rem, 7vw, 5.5rem); scroll-margin-top: 0; }
@@ -127,6 +128,7 @@ footer p { max-width: 46rem; margin: 0; }
     .tool, .endpoints, .split { grid-template-columns: minmax(0, 1fr); }
     .blocks { grid-template-columns: minmax(0, 1fr); }
     .plot { height: 9rem; }
+    #response { min-height: 3.2rem; }
 }
 @media (prefers-reduced-motion: no-preference) {
     .plot .peaks { animation: grow .7s cubic-bezier(.2, .8, .2, 1); }

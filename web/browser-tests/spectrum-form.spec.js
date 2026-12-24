@@ -57,3 +57,34 @@ test('fits a phone and loads nothing from other hosts', async ({ page }) => {
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBe(360);
     expect([...hosts]).toEqual([new URL(baseUrl).host]);
 });
+
+test('never shows the previous SPLASH for a changed spectrum', async ({ page }) => {
+    await expect(page.locator('#response')).not.toBeEmpty();
+    await page.locator('#expected').fill(REFERENCE);
+    await expect(page.locator('#comparison')).not.toBeEmpty();
+    let answer;
+    const held = new Promise((resolve) => { answer = resolve; });
+    await page.route('**/splash/it', async (route) => { await held; await route.continue(); });
+    await page.locator('#data').fill('100:1 101:2 102:3');
+    expect(await page.locator('#response').textContent()).toBe('');
+    await expect(page.locator('.answer .copy')).toBeHidden();
+    await expect(page.locator('#comparison')).toBeEmpty();
+    answer();
+    await expect(page.locator('#comparison')).toHaveText('Identical.');
+});
+
+test('tells a rejected spectrum from an unreachable server', async ({ page }) => {
+    await page.route('**/splash/it', (route) => route.fulfill({ status: 500 }));
+    await page.locator('#data').fill('100:1');
+    await expect(page.locator('#message')).toHaveText('The server could not compute a SPLASH for this spectrum (status 500).');
+    await page.locator('#data').fill('100:1e999');
+    await expect(page.locator('#message')).toContainText('Peak 1 is not an m/z and an intensity');
+});
+
+test('copies the SPLASH', async ({ page, context }) => {
+    await context.grantPermissions(['clipboard-read', 'clipboard-write']);
+    await expect(page.locator('#response')).not.toBeEmpty();
+    await page.locator('.answer .copy').click();
+    await expect(page.locator('.answer .copy')).toHaveText('Copied');
+    expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('splash10-0002-0900000000-b112e4e059e1ecf98c5f');
+});

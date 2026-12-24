@@ -13,10 +13,11 @@
     <script src="page.js" defer="defer"></script>
 </head>
 <body>
-<a class="skip-link" href="#main">Skip to main content</a>
+<a class="skip-link" href="#tool">Skip to the spectrum form</a>
 
-<header class="hero">
-    <div class="wrap hero-top">
+<main>
+<div class="hero">
+    <header class="wrap hero-top">
         <h1>SPLASH</h1>
         <p class="lead">One short identifier for a mass spectrum, the same in every database and every programming language.</p>
         <nav aria-label="Page">
@@ -26,11 +27,11 @@
             <a href="#cite">Cite</a>
             <a href="https://github.com/berlinguyinca/spectra-hash">GitHub</a>
         </nav>
-    </div>
+    </header>
 
     <div class="plot" id="plot" role="img" aria-label="Plot of the spectrum"></div>
 
-    <div class="wrap tool">
+    <div class="wrap tool" id="tool" tabindex="-1">
         <div class="field">
             <label for="data">Your spectrum</label>
             <textarea id="data" rows="6" spellcheck="false" autocomplete="off" aria-describedby="format">138.0641 71.59
@@ -50,9 +51,8 @@
             <noscript><p>This form needs JavaScript. The API below works without it.</p></noscript>
         </div>
     </div>
-</header>
+</div>
 
-<main id="main">
     <section id="blocks" class="wrap">
         <h2>Four blocks, from coarse to exact</h2>
         <p class="intro">Like an InChIKey for structures, a SPLASH needs no database to look it up. The first blocks can be compared by eye; the last one is unique to the spectrum.</p>

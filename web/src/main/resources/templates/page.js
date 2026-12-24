@@ -10,7 +10,7 @@ function parseSpectrum(text) {
         ? text.replace(/\s*:\s*/g, ':').split(/[\s,;]+/).filter(Boolean).map((pair) => pair.split(':'))
         : text.split(/[\n;]+/).map((line) => line.trim()).filter(Boolean).map((line) => line.split(/[\s,]+/));
     pairs.forEach((pair, index) => {
-        if (pair.length !== 2 || !pair.every((value) => NUMBER.test(value))) {
+        if (pair.length !== 2 || !pair.every((value) => NUMBER.test(value) && Number.isFinite(Number(value)))) {
             throw new Error(`Peak ${index + 1} is not an m/z and an intensity: “${pair.join(' ').slice(0, 40)}”`);
         }
     });
@@ -97,7 +97,6 @@ function start() {
     }
 
     async function update() {
-        if (request) request.abort();
         request = new AbortController();
         data.removeAttribute('aria-invalid');
         try {
@@ -121,9 +120,12 @@ function start() {
                 body: JSON.stringify({ions, type: 'MS'}),
                 signal
             });
-            if (!reply.ok) throw new Error(`status ${reply.status}`);
             const value = await reply.text();
             if (signal.aborted) return;
+            if (!reply.ok) {
+                showProblem(`The server could not compute a SPLASH for this spectrum (status ${reply.status}).`);
+                return;
+            }
             message.textContent = '';
             showSplash(value);
         } catch (error) {
@@ -133,6 +135,9 @@ function start() {
 
     data.addEventListener('input', () => {
         byId('sample').hidden = true;
+        // The SPLASH on screen belongs to the old spectrum, and so does any answer still on its way.
+        if (request) request.abort();
+        showSplash('');
         clearTimeout(timer);
         timer = setTimeout(update, 250);
     });

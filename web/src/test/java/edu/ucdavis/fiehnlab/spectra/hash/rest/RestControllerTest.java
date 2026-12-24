@@ -8,6 +8,8 @@ import org.springframework.http.MediaType;
 import org.springframework.test.web.servlet.MockMvc;
 
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.content;
+import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
 @SpringBootTest
@@ -36,20 +38,33 @@ public class RestControllerTest {
             "\"type\": \"MS\"\n" +
             "}";
 
+    private static final String SPLASH = "splash10-0udi-0900000000-f5bf6f6a4a1520a35d4f";
+
     @Test
-    public void testConvert() throws Exception {
+    public void convertReturnsReferenceSplash() throws Exception {
         mockMvc.perform(post("/splash/it")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(spectra))
-                .andExpect(status().isOk());
+                .andExpect(status().isOk())
+                .andExpect(content().string(SPLASH));
     }
 
     @Test
-    public void testConvert2() throws Exception {
-        mockMvc.perform(post("/splash/it")
-                        .contentType(MediaType.APPLICATION_JSON)
-                        .content(spectra))
-                .andExpect(status().isOk());
+    public void validateAcceptsMatchingSplash() throws Exception {
+        validate(SPLASH, true);
     }
 
+    @Test
+    public void validateRejectsDifferentSplash() throws Exception {
+        validate("splash10-0udi-0900000000-00000000000000000000", false);
+    }
+
+    private void validate(String splash, boolean expected) throws Exception {
+        mockMvc.perform(post("/splash/validate")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"spectrum\": " + spectra + ", \"splash\": \"" + splash + "\"}"))
+                .andExpect(status().isOk())
+                .andExpect(jsonPath("$.validationSuccessful").value(expected))
+                .andExpect(jsonPath("$.referenceSplash").value(SPLASH));
+    }
 }

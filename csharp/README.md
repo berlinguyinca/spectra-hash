@@ -4,7 +4,7 @@ A C# implementation of the [SPLASH](http://splash.fiehnlab.ucdavis.edu) (SPectra
 
 ## Compilation
 
-Install the .NET 10 SDK. The projects no longer target .NET Framework 4.x.
+Install the .NET 10 SDK. The library targets .NET 10 and .NET Standard 2.0, so .NET Framework 4.6.1 and newer can use it; the command line tool and tests need .NET 10.
 
 From the repository root:
 

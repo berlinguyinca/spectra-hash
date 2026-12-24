@@ -10,6 +10,17 @@ import static org.junit.jupiter.api.Assertions.assertEquals;
 public class IonTest {
 
     @org.junit.jupiter.api.Test
+    public void testToStringIgnoresDefaultLocale() {
+        java.util.Locale original = java.util.Locale.getDefault();
+        try {
+            java.util.Locale.setDefault(java.util.Locale.GERMANY);
+            assertEquals("100.022222:122.011111", new Ion(100.0222222, 122.011111).toString());
+        } finally {
+            java.util.Locale.setDefault(original);
+        }
+    }
+
+    @org.junit.jupiter.api.Test
     public void testToString() throws Exception {
         Ion ion = new Ion(100.0222222,122.011111);
 

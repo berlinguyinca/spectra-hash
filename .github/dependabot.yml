@@ -6,7 +6,10 @@ updates:
       interval: weekly
 
   - package-ecosystem: maven
-    directory: /
+    directories:
+      - /
+      - /utilities/specgen
+      - /utilities/splash-analysis
     schedule:
       interval: weekly
 

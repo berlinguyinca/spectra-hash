@@ -1,0 +1,43 @@
+# Woodpecker CI (https://ci.metabolomics.us): every language suite, one agent each.
+#
+# Agents run the whole workflow in one Apptainer image (Debian, g++, python3, node, git; no docker,
+# apt or sudo), so `image: bash` names the agent's own shell and nothing is pulled. The clone plugin
+# does not work on this backend, hence the plain git checkout.
+#
+# The logic is in ops/ci/woodpecker-gates.sh, which takes the suite name and runs on any x86-64 Linux.
+when:
+  - event: [pull_request, manual]
+  - event: push
+    branch: master
+
+skip_clone: true
+
+labels:
+  cluster: hive
+
+matrix:
+  SUITE:
+    - java
+    - javascript
+    - python
+    - r
+    - cpp
+    - csharp
+
+steps:
+  - name: checkout
+    image: bash
+    commands:
+      - 'set -eu'
+      - 'test -r /etc/woodpecker-git-credentials || { echo "the job staged no forge credential" >&2; exit 1; }'
+      - 'git init -q -b "${CI_COMMIT_BRANCH:-master}" .'
+      - 'git remote add origin "https://github.com/${CI_REPO}.git"'
+      - 'git fetch --no-tags --depth=1 origin "$CI_COMMIT_SHA"'
+      - 'git checkout -q FETCH_HEAD'
+      - 'git --no-pager log --oneline -1'
+
+  - name: test
+    image: bash
+    commands:
+      - 'set -eu'
+      - 'bash ops/ci/woodpecker-gates.sh ${SUITE}'

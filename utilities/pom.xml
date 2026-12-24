@@ -14,7 +14,8 @@
     <packaging>pom</packaging>
     <version>1.8.5</version>
 
-    <!-- evaluation is excluded from the default build because its SNAPSHOT dependencies are unavailable. -->
+    <!-- evaluation is excluded from the default build because its SNAPSHOT dependencies are unavailable.
+         Its sources also still use log4j 1 and scala.collection.JavaConversions, which Scala 2.13 removed. -->
     <profiles>
         <profile>
             <id>legacy-evaluation</id>

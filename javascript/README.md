@@ -4,7 +4,14 @@ A JavaScript API wrapper for [SPLASH](http://splash.fiehnlab.ucdavis.edu) (SPect
 
 ## Usage
 
-Load jQuery before `splash.js` on a page served from the SPLASH API's origin.
+Load jQuery before `splash.js`. Requests go to the origin that serves the page.
+
+**Changed in 1.8.5:** earlier versions always called `http://splash.fiehnlab.ucdavis.edu`. To call a SPLASH server on another origin, set `SPLASH_BASE_URL` before loading the script:
+
+```html
+<script>var SPLASH_BASE_URL = 'http://splash.fiehnlab.ucdavis.edu';</script>
+<script src="splash.js"></script>
+```
 
 * `generateSplash(spectra)` - generates Splash Key
 * `validateSplash(spectra)` - validates Splash Key

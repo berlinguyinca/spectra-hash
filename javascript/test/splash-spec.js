@@ -51,3 +51,14 @@ test('invalid inputs do not send a request', (t) => {
         'request must have a valid splash key'
     ]);
 });
+
+test('SPLASH_BASE_URL redirects both endpoints to another origin', (t) => {
+    const ajax = t.mock.fn(() => ({done: () => ({fail() {}})}));
+    const client = loadClient({$: {ajax}, SPLASH_BASE_URL: 'https://splash.example.org'});
+    client.generateSplash(spectrum);
+    client.validateSplash(request);
+    assert.deepEqual(ajax.mock.calls.map(call => call.arguments[0].url), [
+        'https://splash.example.org/splash/it',
+        'https://splash.example.org/splash/validate'
+    ]);
+});

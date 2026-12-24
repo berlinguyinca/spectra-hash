@@ -35,7 +35,8 @@ SPLASH has been published in Nature Biotechnology.  If using SPLASH, please cite
 
 ### Requirements
 
-- Requires Java 25
+- Building SPLASH, and running the web and validation applications, requires Java 25
+- The `core` library runs on Java 8 or newer
 
 ### Building
 
@@ -59,6 +60,10 @@ Build and run the Docker image:
     docker run --rm -p 127.0.0.1:8080:80 splash:1.8.5
 
 Open <http://localhost:8080/>.
+
+`mvn package` no longer builds or pushes the image, and `-Ddocker.push` and `-Ddocker.tag` have no effect. To build, tag and push it to the lab registry:
+
+    cd docker && ./build.sh push your-tag
 
 To run the JAR directly (without Docker):
 
@@ -88,12 +93,14 @@ Alternatively, you can use the `core` module over HTTPS without installing it lo
 
 <dependencies>
     <dependency>
-        <groupId>com.github.meier-rene.spectra-hash</groupId>
+        <groupId>com.github.berlinguyinca.spectra-hash</groupId>
         <artifactId>core</artifactId>
-        <version>1.8.5</version>
+        <version>master-SNAPSHOT</version>
     </dependency>
 </dependencies>
 ```
+
+`master-SNAPSHOT` follows the latest commit. For reproducible builds, use a commit hash of this repository as the version.
 
 
 ### Usage

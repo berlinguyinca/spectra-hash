@@ -1,0 +1,21 @@
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: maven
+    directories:
+      - /
+      - /utilities/specgen
+      - /utilities/splash-analysis
+    schedule:
+      interval: weekly
+
+  - package-ecosystem: npm
+    directories:
+      - /javascript
+      - /web/browser-tests
+    schedule:
+      interval: weekly

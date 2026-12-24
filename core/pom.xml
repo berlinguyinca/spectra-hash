@@ -1,31 +1,37 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 http://maven.apache.org/xsd/maven-4.0.0.xsd">
-    <parent>
-        <groupId>edu.ucdavis.fiehnlab</groupId>
-	    <artifactId>splash</artifactId>
-	    <version>1.8</version>
-    </parent>
     <modelVersion>4.0.0</modelVersion>
-
     <groupId>edu.ucdavis.fiehnlab.splash</groupId>
 	<artifactId>core</artifactId>
-	<version>1.8</version>
+	<version>1.8.5</version>
+
+    <parent>
+        <groupId>edu.ucdavis.fiehnlab</groupId>
+        <artifactId>splash</artifactId>
+        <version>1.8.5</version>
+        <relativePath>../pom.xml</relativePath>
+    </parent>
+
+    <properties>
+        <commons-codec.version>1.19.0</commons-codec.version>
+        <!-- core is a published library: keep its bytecode loadable on Java 8. Tests may use newer APIs. -->
+        <maven.compiler.release>8</maven.compiler.release>
+        <maven.compiler.testRelease>25</maven.compiler.testRelease>
+    </properties>
 
     <dependencies>
         <dependency>
-            <groupId>junit</groupId>
-            <artifactId>junit</artifactId>
-            <scope>test</scope>
-        </dependency>
-        <dependency>
             <groupId>commons-codec</groupId>
             <artifactId>commons-codec</artifactId>
-            <version>1.10</version>
+        </dependency>
+        <dependency>
+            <groupId>org.junit.jupiter</groupId>
+            <artifactId>junit-jupiter</artifactId>
+            <scope>test</scope>
         </dependency>
         <dependency>
             <groupId>org.geirove.exmeso</groupId>
             <artifactId>exmeso-kryo</artifactId>
-            <version>0.2</version>
             <scope>test</scope>
         </dependency>
     </dependencies>

@@ -35,7 +35,8 @@ SPLASH has been published in Nature Biotechnology.  If using SPLASH, please cite
 
 ### Requirements
 
-- Requires Java 1.8
+- Building SPLASH, and running the web and validation applications, requires Java 25
+- The `core` library runs on Java 8 or newer
 
 ### Building
 
@@ -50,41 +51,56 @@ Build the JAR (without Docker):
 
     mvn clean package -pl web -am
 
-This produces the runnable Spring Boot JAR at web/target/web-1.8.jar.
+This produces the runnable Spring Boot JAR at `web/target/web-1.8.5.jar`.
 
-Build everything including the Docker image:
+Build and run the Docker image:
 
-    mvn clean package
+    ./mvnw clean package -pl docker -am
+    docker build -t splash:1.8.5 docker
+    docker run --rm -p 127.0.0.1:8080:80 splash:1.8.5
 
-This builds all modules and triggers the docker/build.sh script, which creates a Docker image with nginx in front of the Spring Boot app.
+Open <http://localhost:8080/>.
 
-To push the Docker image, pass the flags:
+`mvn package` no longer builds or pushes the image, and `-Ddocker.push` and `-Ddocker.tag` have no effect. To build, tag and push it to the lab registry:
 
-    mvn clean package -Ddocker.push=yes -Ddocker.tag=your-tag
+    cd docker && ./build.sh push your-tag
 
 To run the JAR directly (without Docker):
 
-    java -jar web/target/web-1.8.jar
+    java -jar web/target/web-1.8.5.jar
 
 
 
 ### Maven Dependency
 
-The reference implementation jar file is available from the [Fiehn Lab Public Maven Repository](http://gose.fiehnlab.ucdavis.edu:55000/content/groups/public/edu/ucdavis/fiehnlab/splash/core/1.8/core-1.8.jar):
-
-    <repository>
-        <id>releases</id>
-        <name>Fiehnlab Public Maven Repository</name>
-        <url>http://gose.fiehnlab.ucdavis.edu:55000/content/groups/public</url>
-    </repository>
-
-To use SPLASH in a Maven project, add the following section to the project's `pom.xml` file:
+After installing SPLASH into your local Maven repository as described above, add the following dependency to your project's `pom.xml`:
 
     <dependency>
         <groupId>edu.ucdavis.fiehnlab.splash</groupId>
         <artifactId>core</artifactId>
-        <version>1.8</version>
+        <version>1.8.5</version>
     </dependency>
+
+Alternatively, you can use the `core` module over HTTPS without installing it locally. Add the repository and use the JitPack dependency **instead of** the local dependency above:
+
+```xml
+<repositories>
+    <repository>
+        <id>jitpack.io</id>
+        <url>https://jitpack.io</url>
+    </repository>
+</repositories>
+
+<dependencies>
+    <dependency>
+        <groupId>com.github.berlinguyinca.spectra-hash</groupId>
+        <artifactId>core</artifactId>
+        <version>master-SNAPSHOT</version>
+    </dependency>
+</dependencies>
+```
+
+`master-SNAPSHOT` follows the latest commit. For reproducible builds, use a commit hash of this repository as the version.
 
 
 ### Usage
@@ -126,18 +142,18 @@ String splash = SplashUtils.splash("138.0641:71.59 195.0815:261.7", SpectraType.
 
 ## Validation Tool
 
-In addition to the reference implementations, we provide a simple validation tool that is used to ensure consistent and accurate SPLASH generation between tools and implementations.  The latest jar file is available from the [Fiehn Lab Public Maven Repository](http://gose.fiehnlab.ucdavis.edu:55000/content/groups/public/edu/ucdavis/fiehnlab/splash/validation/1.8/validation-1.8.jar).
+In addition to the reference implementations, we provide a simple validation tool that is used to ensure consistent and accurate SPLASH generation between tools and implementations.
 
 to run this tool (from the sources) please clone and build the project and afterwards run
 
 ```
-java -jar validation-1.8.jar
+java -jar validation/target/validation-1.8.5.jar
 ```
 
 For example, to validate a file against thr reference implementation, run the following from the project root:
 
 ```
-java -jar validation/target/validation-1.8.jar -c -s 2 -t ms ./base-dataset/spectra/notsplashed/test-set-v1.csv base-dataset/spectra/test-set-with-splash-v1.csv
+java -jar validation/target/validation-1.8.5.jar -c -s 2 -t ms ./base-dataset/spectra/notsplashed/test-set-v1.csv base-dataset/spectra/test-set-with-splash-v1.csv
 ```
 
 The specified flags indicate:
@@ -160,7 +176,7 @@ ion:intensity ion:intensity ...
 The documentation for the REST service is available as a dedicated index page  once you start the REST server using:
 
 ```
-java -jar web/target/web-1.8.jar
+java -jar web/target/web-1.8.5.jar
 ```
 
 If you like to use the official REST API, you can find it at: http://splash.fiehnlab.ucdavis.edu

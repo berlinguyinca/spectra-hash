@@ -5,15 +5,23 @@
     <parent>
         <groupId>edu.ucdavis.fiehnlab</groupId>
         <artifactId>splash</artifactId>
-        <version>1.8</version>
+        <version>1.8.5</version>
+        <relativePath>../pom.xml</relativePath>
     </parent>
 
     <groupId>edu.ucdavis.fiehnlab.splash</groupId>
     <artifactId>utilities</artifactId>
     <packaging>pom</packaging>
-    <version>1.8</version>
+    <version>1.8.5</version>
 
-    <modules>
-        <module>evaluation</module>
-    </modules>
+    <!-- evaluation is excluded from the default build because its SNAPSHOT dependencies are unavailable.
+         Its sources also still use log4j 1 and scala.collection.JavaConversions, which Scala 2.13 removed. -->
+    <profiles>
+        <profile>
+            <id>legacy-evaluation</id>
+            <modules>
+                <module>evaluation</module>
+            </modules>
+        </profile>
+    </profiles>
 </project>

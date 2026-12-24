@@ -4,8 +4,10 @@
 'use strict';
 
 // rest endpoint
-var SPLASH_REST = 'http://splash.fiehnlab.ucdavis.edu/splash/it';
-var SPLASH_VALIDATE = 'http://splash.fiehnlab.ucdavis.edu/splash/validate';
+// Set SPLASH_BASE_URL before loading this script to call a SPLASH server on another origin.
+var SPLASH_BASE_URL = SPLASH_BASE_URL || '';
+var SPLASH_REST = SPLASH_BASE_URL + '/splash/it';
+var SPLASH_VALIDATE = SPLASH_BASE_URL + '/splash/validate';
 
 //
 function handleError(xhr, status, errorThrown) {

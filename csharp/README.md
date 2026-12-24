@@ -4,13 +4,15 @@ A C# implementation of the [SPLASH](http://splash.fiehnlab.ucdavis.edu) (SPectra
 
 ## Compilation
 
-### Requirements:
-  - Mono MDK (Download from: http://www.mono-project.com/download/)
-  - (Optional) MonoDevelop IDE (Download from: http://www.monodevelop.com/download/)
+Install the .NET 10 SDK. The library targets .NET 10 and .NET Standard 2.0, so .NET Framework 4.6.1 and newer can use it; the command line tool and tests need .NET 10.
 
-### Building:
-The easiest way to build the project is using MonoDevelop, open the IDE and load the solution (`<download folder>/csharp/splash.sln`).
-On the 'Solution Explorer' (left panel), right click 'splash' and select 'Build splash', if there are no errors you will see a 'Build successful' message.
+From the repository root:
+
+```sh
+dotnet build csharp/splash.sln --configuration Release
+dotnet test csharp/SplashTests/SplashTests.csproj --configuration Release
+dotnet run --project csharp/splash/SplashRunner.csproj --configuration Release -- --help
+```
 
 
 ## Usage

@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "splash"
+version = "1.8.5"
+description = "Python implementation of the SPLASH spectral hash algorithm"
+authors = [{name = "Sajjan Singh Mehta", email = "sajjan.s.mehta@gmail.com"}]
+
+[project.urls]
+Homepage = "https://splash.fiehnlab.ucdavis.edu"
+
+[tool.setuptools]
+packages = ["splash"]

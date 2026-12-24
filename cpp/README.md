@@ -4,45 +4,17 @@ A C++ implementation of the [SPLASH](http://splash.fiehnlab.ucdavis.edu) (SPectr
 
 ## Compilation
 
-SPLASH++ builds on recent Linux and Mac OS distributions with compilers that support C++11 features.  
+Install CMake 3.16 or newer, a C++11 compiler, and the OpenSSL development libraries (`libssl-dev` or `openssl-devel` on Linux, `brew install openssl` on macOS).
 
-### Linux
+From the repository root:
 
-The packages required to build SPLASH++ on a linux-based operating system are:
-
-* gcc-4.6.3 or newer
-* make
-* g++
-* libssl-dev / openssl-devel
-
-Running `make` will generate a binary named `splash`.  Tests can be run using `make test`.
-
-### Mac OS
-
-On OS X Yosemite (10.10) or older, Xcode 5.0+ required.  Compiling will generate warnings regarding the deprecation of OpenSSL in Mac OS since Lion (10.7) due to the migration to Common Crypto.  
-
-On OSX El Capitan (10.11), the OpenSSL headers were removed, and so we recommend installing OpenSSL with [Homebrew](brew.sh).
-
-```bash
-brew update
-brew install openssh
+```sh
+cmake -S . -B build -DBUILD_TESTING=ON
+cmake --build build
+(cd build && ctest --output-on-failure)
 ```
 
-Then, either force Homebrew create symlinks to `/usr/local`
-
-```bash
-brew link openssl --force
-make
-```
-
-or add the OpenSSL link/library paths as environmental variables
-
-```
-EXTRA_CPPFLAGS=-I/usr/local/opt/openssl/include EXTRA_LDFLAGS=-L/usr/local/opt/openssl/lib make
-```
-
-This will generate a binary named `splash`
-
+The executable is `build/splash` with the default Unix build generator.
 
 ## Usage
 
@@ -61,7 +33,7 @@ m/z        intensity
 can be processed with
 
 ```
-$ echo "PR100026,138.0641:71.59 195.0815:261.7" | ./splash
+$ echo "PR100026,138.0641:71.59 195.0815:261.7" | ./build/splash
 splash10-0002-0900000000-b112e4e059e1ecf98c5f,PR100026,138.0641:71.59 195.0815:261.7
 ```
 

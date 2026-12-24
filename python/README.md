@@ -16,12 +16,12 @@ and running:
 
 ```bash
 $ cd spectra-hash/python
-$ python setup.py install
+$ python3 -m pip install .
 ```
 
-Python 2.7, 3.3, 3.4 & 3.5 are supported.  Tests can be run using
+Run the tests from the same directory:
 
-    $ python setup.py test
+    $ python3 -m unittest discover -s tests -v
 
 ## Using is as python package dependency in PIP
 

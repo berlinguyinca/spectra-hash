@@ -6,26 +6,39 @@
     <parent>
         <groupId>edu.ucdavis.fiehnlab.splash</groupId>
         <artifactId>utilities</artifactId>
-        <version>1.8</version>
+        <version>1.8.5</version>
     </parent>
 
 
     <groupId>edu.ucdavis.fiehnlab.splash.utilities</groupId>
     <artifactId>evaluation</artifactId>
-    <version>1.8</version>
+    <version>1.8.5</version>
 
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>edu.ucdavis.fiehnlab.similair</groupId>
+                <artifactId>core</artifactId>
+                <version>0.0.2-SNAPSHOT</version>
+            </dependency>
+            <dependency>
+                <groupId>edu.ucdavis.fiehnlab.splash.resolver</groupId>
+                <artifactId>resolver</artifactId>
+                <version>1.0-SNAPSHOT</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <dependencies>
         <dependency>
             <groupId>edu.ucdavis.fiehnlab.similair</groupId>
             <artifactId>core</artifactId>
-            <version>0.0.2-SNAPSHOT</version>
         </dependency>
 
         <dependency>
             <groupId>edu.ucdavis.fiehnlab.splash.resolver</groupId>
             <artifactId>resolver</artifactId>
-            <version>1.0-SNAPSHOT</version>
         </dependency>
 
         <dependency>
@@ -40,37 +53,6 @@
             <plugin>
                 <groupId>org.springframework.boot</groupId>
                 <artifactId>spring-boot-maven-plugin</artifactId>
-            </plugin>
-            <plugin>
-                <groupId>com.spotify</groupId>
-                <artifactId>docker-maven-plugin</artifactId>
-                <version>0.4.0</version>
-                <configuration>
-                    <imageName>eros.fiehnlab.ucdavis.edu/resolver</imageName>
-                    <baseImage>java</baseImage>
-                    <entryPoint>["java", "-jar", "/${project.build.finalName}.jar"]</entryPoint>
-                    <pushImage>true</pushImage>
-                    <maintainer>${user.name}</maintainer>
-                    <exposes>
-                        <expose>8080</expose>
-                    </exposes>
-                    <resources>
-                        <resource>
-                            <targetPath>/</targetPath>
-                            <directory>${project.build.directory}</directory>
-                            <include>${project.build.finalName}.jar</include>
-                        </resource>
-                    </resources>
-                </configuration>
-
-                <executions>
-                    <execution>
-                        <phase>deploy</phase>
-                        <goals>
-                            <goal>build</goal>
-                        </goals>
-                    </execution>
-                </executions>
             </plugin>
         </plugins>
     </build>

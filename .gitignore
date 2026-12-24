@@ -19,3 +19,10 @@ cpp/splash_test
 *.gch
 
 *.jar
+
+# .NET build output
+csharp/**/bin/
+csharp/**/obj/
+
+# Toolchains and output of ops/ci/woodpecker-gates.sh
+/.ci-work/

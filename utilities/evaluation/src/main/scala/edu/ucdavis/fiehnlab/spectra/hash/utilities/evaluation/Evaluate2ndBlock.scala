@@ -16,6 +16,7 @@ import edu.ucdavis.fiehnlab.util.Utilities
 import org.apache.log4j.Logger
 import org.springframework.boot.{ApplicationArguments, ApplicationRunner, SpringApplication}
 import org.springframework.boot.autoconfigure.EnableAutoConfiguration
+import org.springframework.boot.builder.SpringApplicationBuilder
 import org.springframework.context.annotation.{ComponentScan, Configuration}
 import org.springframework.stereotype.Component
 import collection.JavaConversions._
@@ -30,8 +31,10 @@ object Evaluate2ndBlock {
 
   def main(args: Array[String]): Unit = {
 
-    val app = new SpringApplication(classOf[EvaluationConfig])
-    app.setWebEnvironment(false)
+    val app = new SpringApplicationBuilder(classOf[EvaluationConfig])
+      .web(org.springframework.boot.WebApplicationType.NONE)
+      .build()
+
     app.run(args: _*)
   }
 

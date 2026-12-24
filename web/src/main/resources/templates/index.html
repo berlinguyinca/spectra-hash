@@ -5,73 +5,77 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>SPLASH, the spectral hash identifier</title>
     <meta name="description" content="Compute and check SPLASH identifiers for mass spectra, in the browser or through a REST API." />
-    <meta name="theme-color" content="#022851" />
+    <meta name="theme-color" content="#f4f8fc" />
     <link rel="canonical" href="https://splash.metabolomics.us/" />
     <link rel="icon" href="icon.svg" type="image/svg+xml" />
-    <link rel="preload" href="fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
     <link rel="stylesheet" href="page.css" />
     <script src="page.js" defer="defer"></script>
 </head>
 <body>
-<a class="skip-link" href="#tool">Skip to the spectrum form</a>
-
-<main>
-<div class="hero">
-    <header class="wrap hero-top">
-        <h1>SPLASH</h1>
-        <p class="lead">One short identifier for a mass spectrum, the same in every database and every programming language.</p>
-        <nav aria-label="Page">
+<a class="skip" href="#tool">Skip to the spectrum form</a>
+<header class="site-header">
+    <div class="header-inner">
+        <a class="brand" href="./"><svg width="28" height="28" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#022851"/><path d="M7 25v-7M13 25V7M19 25V14M25 25v-4" fill="none" stroke="#FFBF00" stroke-width="2.4" stroke-linecap="round"/></svg><span>SPLASH</span></a>
+        <nav aria-label="Main">
             <a href="#blocks">How it works</a>
             <a href="#api">API</a>
             <a href="#code">Code</a>
             <a href="#cite">Cite</a>
             <a href="https://github.com/berlinguyinca/spectra-hash">GitHub</a>
         </nav>
+    </div>
+</header>
+
+<main>
+    <header class="page-heading">
+        <h1>SPLASH, the spectral hash identifier</h1>
+        <p>One short identifier for a mass spectrum, the same in every database and every programming language.</p>
     </header>
 
-    <div class="plot" id="plot" role="img" aria-label="Plot of the spectrum"></div>
-
-    <div class="wrap tool" id="tool" tabindex="-1">
+    <section class="card primary tool" id="tool" tabindex="-1" aria-label="Compute a SPLASH">
         <div class="field">
             <label for="data">Your spectrum</label>
-            <textarea id="data" rows="6" spellcheck="false" autocomplete="off" aria-describedby="format">138.0641 71.59
+            <textarea id="data" rows="7" spellcheck="false" autocomplete="off" aria-describedby="format">138.0641 71.59
 195.0815 261.7</textarea>
             <p class="hint" id="format">One peak per line as <code>m/z intensity</code>, or <code>m/z:intensity</code> separated by spaces. <span id="sample">Shown: caffeine, <a href="https://massbank.eu/MassBank/RecordDisplay?id=PR100026">MassBank PR100026</a>.</span></p>
         </div>
+        <div class="plot" id="plot" role="img" aria-label="Plot of the spectrum"></div>
         <div class="answer">
             <h2 id="result-title">SPLASH</h2>
-            <output id="response" for="data" aria-labelledby="result-title"></output>
-            <p id="message" role="status"></p>
-            <button type="button" class="copy" data-copy="#response" hidden="hidden">Copy</button>
-            <div class="compare">
-                <label for="expected">Compare with another SPLASH</label>
-                <input id="expected" type="text" spellcheck="false" autocomplete="off" placeholder="splash10-" />
-                <p id="comparison" role="status"></p>
+            <div class="result">
+                <output id="response" for="data" aria-labelledby="result-title"></output>
+                <button type="button" class="copy" data-copy="#response" hidden="hidden">Copy</button>
             </div>
+            <p id="message" role="status"></p>
             <noscript><p>This form needs JavaScript. The API below works without it.</p></noscript>
         </div>
-    </div>
-</div>
+        <div class="compare">
+            <label for="expected">Compare with another SPLASH</label>
+            <input id="expected" type="text" spellcheck="false" autocomplete="off" placeholder="splash10-" />
+            <p id="comparison" role="status"></p>
+        </div>
+    </section>
 
-    <section id="blocks" class="wrap">
+    <section id="blocks" class="card">
         <h2>Four blocks, from coarse to exact</h2>
         <p class="intro">Like an InChIKey for structures, a SPLASH needs no database to look it up. The first blocks can be compared by eye; the last one is unique to the spectrum.</p>
         <dl class="blocks">
             <div><dt>splash10</dt><dd><b>Type and version.</b> <code>1</code> stands for mass spectrometry and <code>0</code> for the version of the algorithm.</dd></div>
             <div><dt>0002</dt><dd><b>Prefilter.</b> A coarse summary of the strongest peaks, for finding candidates quickly.</dd></div>
-            <div><dt>0900000000</dt><dd><b>Similarity.</b> Ten digits, each for the total intensity in windows 100&#160;m/z wide. Similar spectra have similar digits.</dd></div>
+            <div><dt>0900000000</dt><dd><b>Similarity.</b> Ten digits, one per 100&#160;m/z window, scaled to the strongest. From m/z 1000 they start again at the first digit. Similar spectra have similar digits.</dd></div>
             <div><dt>b112e4e059e1ecf98c5f</dt><dd><b>Hash.</b> The first 20 characters of a SHA-256 over all peaks, with intensities scaled to the highest peak.</dd></div>
         </dl>
     </section>
 
-    <section id="api" class="band">
-        <div class="wrap">
+    <section id="api" class="card">
             <h2>REST API</h2>
             <p class="intro">Free to use, without a key, from any origin. Send JSON with <code>POST</code>. Only <code>"type": "MS"</code> is specified so far.</p>
             <div class="endpoints">
                 <article>
                     <h3>Compute a SPLASH</h3>
-                    <pre tabindex="0"><code id="curl-it">curl https://splash.metabolomics.us/splash/it \
+                    <figure class="code">
+<figcaption>Request <button type="button" class="copy" data-copy="#curl-it">Copy</button></figcaption>
+<pre tabindex="0"><code id="curl-it">curl https://splash.metabolomics.us/splash/it \
   -H 'Content-Type: application/json' \
   -d '{
     "ions": [
@@ -81,13 +85,17 @@
     ],
     "type": "MS"
   }'</code></pre>
-                    <button type="button" class="copy" data-copy="#curl-it">Copy</button>
-                    <h4>Response</h4>
-                    <pre tabindex="0"><code>splash10-0udi-0900000000-f5bf6f6a4a1520a35d4f</code></pre>
+</figure>
+                    <figure class="code">
+<figcaption><span>Response</span></figcaption>
+<pre tabindex="0"><code>splash10-0udi-0900000000-f5bf6f6a4a1520a35d4f</code></pre>
+</figure>
                 </article>
                 <article>
                     <h3>Check your own implementation</h3>
-                    <pre tabindex="0"><code id="curl-validate">curl https://splash.metabolomics.us/splash/validate \
+                    <figure class="code">
+<figcaption>Request <button type="button" class="copy" data-copy="#curl-validate">Copy</button></figcaption>
+<pre tabindex="0"><code id="curl-validate">curl https://splash.metabolomics.us/splash/validate \
   -H 'Content-Type: application/json' \
   -d '{
     "spectrum": {
@@ -100,21 +108,22 @@
     },
     "splash": "splash10-0udi-0900000000-f5bf6f6a4a1520a35d4f"
   }'</code></pre>
-                    <button type="button" class="copy" data-copy="#curl-validate">Copy</button>
-                    <h4>Response, with your request repeated in <code>request</code></h4>
-                    <pre tabindex="0"><code>{
+</figure>
+                    <figure class="code">
+<figcaption><span>Response, with your request repeated in <code>request</code></span></figcaption>
+<pre tabindex="0"><code>{
   "validationSuccessful": true,
   "referenceSplash": "splash10-0udi-0900000000-f5bf6f6a4a1520a35d4f",
   "request": { &#8230; }
 }</code></pre>
+</figure>
                 </article>
             </div>
             <p>The earlier address, <code>splash.fiehnlab.ucdavis.edu</code>, still works for both calls.</p>
-        </div>
     </section>
 
-    <section id="code" class="wrap split">
-        <div>
+    <section id="code" class="split" aria-label="Implementations and users">
+        <div class="card">
             <h2>Implementations</h2>
             <p>All validated against the same reference spectra.</p>
             <ul class="names">
@@ -127,7 +136,7 @@
                 <li><a href="https://github.com/wilsonmichael/spectrum_hash">Ruby</a></li>
             </ul>
         </div>
-        <div>
+        <div class="card">
             <h2>Used by</h2>
             <ul class="users">
                 <li><a href="https://mona.fiehnlab.ucdavis.edu">MoNA</a></li>
@@ -149,15 +158,21 @@
         </div>
     </section>
 
-    <section id="cite" class="wrap">
+    <section id="cite" class="card">
         <h2>Cite SPLASH</h2>
         <p class="citation" id="citation">Wohlgemuth, G., et al. SPLASH, a hashed identifier for mass spectra. <i>Nature Biotechnology</i> 34, 1099&#8211;1101 (2016). <a href="https://doi.org/10.1038/nbt.3689">https://doi.org/10.1038/nbt.3689</a></p>
         <button type="button" class="copy" data-copy="#citation">Copy</button>
     </section>
 </main>
 
-<footer class="wrap">
-    <p>SPLASH began at <a href="https://mona.fiehnlab.ucdavis.edu">MoNA</a> as a way to find duplicate spectra and was specified by the SPLASH collaboration in 2015. To report a problem or contribute, open an <a href="https://github.com/berlinguyinca/spectra-hash/issues">issue on GitHub</a>.</p>
+<footer class="site-footer">
+    <div class="footer-inner">
+        <div>
+            <strong>SPLASH</strong>
+            <p>West Coast Metabolomics Center, UC Davis</p>
+        </div>
+        <p class="about">SPLASH began at <a href="https://mona.fiehnlab.ucdavis.edu">MoNA</a> as a way to find duplicate spectra and was specified by the SPLASH collaboration in 2015. Report problems as an <a href="https://github.com/berlinguyinca/spectra-hash/issues">issue on GitHub</a>.</p>
+    </div>
 </footer>
 </body>
 </html>

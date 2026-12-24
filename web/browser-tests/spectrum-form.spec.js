@@ -88,3 +88,11 @@ test('copies the SPLASH', async ({ page, context }) => {
     await expect(page.locator('.answer .copy')).toHaveText('Copied');
     expect(await page.evaluate(() => navigator.clipboard.readText())).toBe('splash10-0002-0900000000-b112e4e059e1ecf98c5f');
 });
+
+test('drops the error as soon as the spectrum can be read', async ({ page }) => {
+    await page.locator('#data').fill('not a spectrum');
+    await expect(page.locator('#message')).not.toBeEmpty();
+    await page.route('**/splash/it', () => {});
+    await page.locator('#data').fill('100:1');
+    await expect(page.locator('#message')).toBeEmpty();
+});

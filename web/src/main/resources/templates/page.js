@@ -111,6 +111,7 @@ function start() {
             return;
         }
         plot.classList.remove('stale');
+        message.textContent = '';
         drawSpectrum(plot, ions);
         const {signal} = request;
         try {

@@ -107,3 +107,29 @@ test('keeps the height of the plot when a phone is turned', async ({ page }) => 
     await expect(page.locator('#plot svg')).toHaveAttribute('viewBox', new RegExp(`^0 0 [4-9]\\d\\d ${before}$`));
     expect(await height()).toBe(before);
 });
+
+test('redraws the plot when the text box is made taller', async ({ page }) => {
+    await expect(page.locator('#plot svg')).toBeVisible();
+    await page.locator('#data').evaluate((box) => { box.style.height = '500px'; });
+    await expect.poll(() => page.locator('#plot').evaluate((plot) =>
+        plot.clientHeight > 400 && plot.querySelector('svg').viewBox.baseVal.height === plot.clientHeight)).toBe(true);
+});
+
+for (const [name, spectrum, text] of [
+    ['an empty text box', '', 'Paste a spectrum to get its SPLASH.'],
+    ['a spectrum without any intensity', '100:0 101:0', 'At least one intensity must be above zero.']
+]) {
+    test(`asks for more with ${name}`, async ({ page }) => {
+        await expect(page.locator('#response')).not.toBeEmpty();
+        await page.locator('#data').fill(spectrum);
+        await expect(page.locator('#message')).toHaveText(text);
+        await expect(page.locator('#response')).toBeEmpty();
+    });
+}
+
+test('says when the SPLASH to compare with is incomplete', async ({ page }) => {
+    await expect(page.locator('#response')).not.toBeEmpty();
+    await page.locator('#expected').fill('splash10-0002');
+    await expect(page.locator('#comparison')).toHaveText('That is not a complete SPLASH.');
+    await expect(page.locator('#response .differs')).toHaveCount(0);
+});

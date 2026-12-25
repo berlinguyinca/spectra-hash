@@ -144,12 +144,8 @@ function start() {
     });
     expected.addEventListener('input', compare);
 
-    let drawnWidth = plot.clientWidth;
     new ResizeObserver(() => {
-        if (plot.clientWidth !== drawnWidth && ions.length > 0) {
-            drawnWidth = plot.clientWidth;
-            drawSpectrum(plot, ions);
-        }
+        if (ions.length > 0) drawSpectrum(plot, ions);
     }).observe(plot);
 
     document.querySelectorAll('.copy').forEach((button) => button.addEventListener('click', async () => {

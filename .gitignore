@@ -26,3 +26,6 @@ csharp/**/obj/
 
 # Toolchains and output of ops/ci/woodpecker-gates.sh
 /.ci-work/
+
+.screenwright/
+web/browser-tests/node_modules/

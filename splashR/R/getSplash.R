@@ -55,7 +55,7 @@ filter_spectrum <- function(peaks, top_ions = NULL, base_peak_percentage = NULL)
     ## Filter first by base peak percentage if specified
     if (!missing(base_peak_percentage)) {
         base_peak_intensity = max(peaks[,2])
-        peaks <- peaks[peaks[,2] >= base_peak_percentage * base_peak_intensity, , drop=FALSE]
+        peaks <- peaks[peaks[,2] + EPS_CORRECTION >= base_peak_percentage * base_peak_intensity, , drop=FALSE]
     }
 
     ## Filter by top ions if specified
@@ -96,11 +96,10 @@ getBlockHist <- function(peaks, histBase, histLength, binSize) {
     summedintensities <- tapply(peaks[,2], binindex, sum)
     wrappedbinindex <- unique(binindex) %% histLength
     wrappedintensities <- tapply(summedintensities, wrappedbinindex, sum)
-    normalisedintensities <- as.integer(wrappedintensities/max(wrappedintensities)*(histBase-1))
+    normalisedintensities <- as.integer(EPS_CORRECTION + (histBase-1) * wrappedintensities / max(wrappedintensities))
     
     wrappedhist[sort(unique(wrappedbinindex))+1] <- normalisedintensities
     paste(integer2base36(wrappedhist), collapse="")
-  
 }
 
 getSplash <- function(peaks) {

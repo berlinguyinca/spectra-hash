@@ -125,7 +125,7 @@ public class SplashVersion1Test extends AbstractSpectraHashImplTester {
             assertEquals(2, content.length);
             String hash = content[1];
 
-            //check if it matches the exspected pattern
+            //check if it matches the expected pattern
             assertTrue(pattern.matcher(hash).matches());
 
         }
@@ -266,7 +266,7 @@ public class SplashVersion1Test extends AbstractSpectraHashImplTester {
     }
 
     /**
-     * tests if we keep very very small values as well as 0 values in our spectra. This is in regard to us keeping only digitis and so causing smaller values to disapeer and be represented as 0
+     * tests if we keep very very small values as well as 0 values in our spectra. This is in regard to us keeping only digits and so causing smaller values to disappear and be represented as 0
      */
     @Test
     public void testSplashItRetentionOfVerySmallValuesAndZeroValues() {
@@ -326,7 +326,7 @@ public class SplashVersion1Test extends AbstractSpectraHashImplTester {
             splash.splashIt(spectrum);
             success = false;
         } catch (Exception e) {
-            //exspected
+            //expected
         } finally {
             assertTrue(success);
         }
@@ -401,4 +401,24 @@ public class SplashVersion1Test extends AbstractSpectraHashImplTester {
         }
     }
 
+    /**
+     * tests for the SPLASH histogram issue reported in:
+     * https://github.com/MassBank/MassBank-data/issues/248
+     */
+    @Test
+    public void testSplashItHistogramSmallIntensities() {
+
+        Splash splash = getHashImpl();
+
+        Spectrum spectrum = new SpectrumImpl(Arrays.asList(
+                new Ion(44.998, 0.2),
+                new Ion(80.0261, 0.1),
+                new Ion(93.0321, 0.4),
+                new Ion(108.0227, 0.3)
+
+        ), SpectraType.MS);
+
+        String hash = splash.splashIt(spectrum);
+        assertEquals(hash, "splash10-052f-9300000000-5cd70311703e2423a1c5");
+    }
 }

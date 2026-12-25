@@ -55,7 +55,7 @@ filter_spectrum <- function(peaks, top_ions = NULL, base_peak_percentage = NULL)
     ## Filter first by base peak percentage if specified
     if (!missing(base_peak_percentage)) {
         base_peak_intensity = max(peaks[,2])
-        peaks <- peaks[peaks[,2] >= base_peak_percentage * base_peak_intensity, , drop=FALSE]
+        peaks <- peaks[peaks[,2] + EPS_CORRECTION >= base_peak_percentage * base_peak_intensity, , drop=FALSE]
     }
 
     ## Filter by top ions if specified

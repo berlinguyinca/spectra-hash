@@ -17,7 +17,8 @@ for (const [name, spectrum] of [
     ['semicolons', '100 1;101 2;102 3'],
     ['one peak per line', '100 1\n101 2\n102 3\n'],
     ['tabs and Windows line ends', '100\t1\r\n101\t2\r\n102\t3'],
-    ['decimal and exponent intensities', '100:0.5 101:1.0 102:1.5e0']
+    ['decimal and exponent intensities', '100:0.5 101:1.0 102:1.5e0'],
+    ['numbers without a leading or trailing digit', '100.:.5 101.:1. 102.:1.5']
 ]) {
     test(`reads ${name}`, async ({ page }) => {
         await page.locator('#data').fill(spectrum);
@@ -95,4 +96,14 @@ test('drops the error as soon as the spectrum can be read', async ({ page }) => 
     await page.route('**/splash/it', () => {});
     await page.locator('#data').fill('100:1');
     await expect(page.locator('#message')).toBeEmpty();
+});
+
+test('keeps the height of the plot when a phone is turned', async ({ page }) => {
+    const height = () => page.locator('#plot').evaluate((plot) => plot.clientHeight);
+    await page.setViewportSize({ width: 360, height: 700 });
+    await expect(page.locator('#plot svg')).toBeVisible();
+    const before = await height();
+    await page.setViewportSize({ width: 700, height: 360 });
+    await expect(page.locator('#plot svg')).toHaveAttribute('viewBox', new RegExp(`^0 0 [4-9]\\d\\d ${before}$`));
+    expect(await height()).toBe(before);
 });

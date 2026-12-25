@@ -1,6 +1,6 @@
 'use strict';
 
-const NUMBER = /^\d+(\.\d+)?([eE][+-]?\d+)?$/;
+const NUMBER = /^(\d+\.?\d*|\.\d+)([eE][+-]?\d+)?$/;
 const SVG = 'http://www.w3.org/2000/svg';
 const byId = (id) => document.getElementById(id);
 
